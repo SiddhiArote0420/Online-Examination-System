@@ -139,31 +139,31 @@ public class ExamController extends HttpServlet {
 		out.println("    <span class='q-badge'>Question " + (index + 1) + " of " + questions.size() + "</span>");
 		out.println("    <div class='timer-pill'><i class='bi bi-stopwatch-fill'></i> Time Remaining: <span id='timer'>--:--</span></div>");
 		out.println("  </div>");
-		out.println("  <div class='q-title'>" + q.getQuestionText() + "</div>");
+		out.println("  <div class='q-title'>" + escapeHtml(q.getQuestionText()) + "</div>");
 		out.println("  <form action='exam' method='post'>");
 
 		// Option 1
 		out.println("    <label class='opt-label'>");
-		out.println("      <input class='form-check-input' type='radio' name='answer' value='" + q.getOption1() + "'" + (q.getOption1().equals(selectedAns) ? " checked" : "") + ">");
-		out.println("      <span>" + q.getOption1() + "</span>");
+		out.println("      <input class='form-check-input' type='radio' name='answer' value='" + escapeHtml(q.getOption1()) + "'" + (q.getOption1() != null && q.getOption1().equals(selectedAns) ? " checked" : "") + ">");
+		out.println("      <span>" + escapeHtml(q.getOption1()) + "</span>");
 		out.println("    </label>");
 
 		// Option 2
 		out.println("    <label class='opt-label'>");
-		out.println("      <input class='form-check-input' type='radio' name='answer' value='" + q.getOption2() + "'" + (q.getOption2().equals(selectedAns) ? " checked" : "") + ">");
-		out.println("      <span>" + q.getOption2() + "</span>");
+		out.println("      <input class='form-check-input' type='radio' name='answer' value='" + escapeHtml(q.getOption2()) + "'" + (q.getOption2() != null && q.getOption2().equals(selectedAns) ? " checked" : "") + ">");
+		out.println("      <span>" + escapeHtml(q.getOption2()) + "</span>");
 		out.println("    </label>");
 
 		// Option 3
 		out.println("    <label class='opt-label'>");
-		out.println("      <input class='form-check-input' type='radio' name='answer' value='" + q.getOption3() + "'" + (q.getOption3().equals(selectedAns) ? " checked" : "") + ">");
-		out.println("      <span>" + q.getOption3() + "</span>");
+		out.println("      <input class='form-check-input' type='radio' name='answer' value='" + escapeHtml(q.getOption3()) + "'" + (q.getOption3() != null && q.getOption3().equals(selectedAns) ? " checked" : "") + ">");
+		out.println("      <span>" + escapeHtml(q.getOption3()) + "</span>");
 		out.println("    </label>");
 
 		// Option 4
 		out.println("    <label class='opt-label mb-4'>");
-		out.println("      <input class='form-check-input' type='radio' name='answer' value='" + q.getOption4() + "'" + (q.getOption4().equals(selectedAns) ? " checked" : "") + ">");
-		out.println("      <span>" + q.getOption4() + "</span>");
+		out.println("      <input class='form-check-input' type='radio' name='answer' value='" + escapeHtml(q.getOption4()) + "'" + (q.getOption4() != null && q.getOption4().equals(selectedAns) ? " checked" : "") + ">");
+		out.println("      <span>" + escapeHtml(q.getOption4()) + "</span>");
 		out.println("    </label>");
 
 		// Buttons
@@ -278,6 +278,17 @@ public class ExamController extends HttpServlet {
 
 	    response.sendRedirect("exam");
 
+	}
+
+	private String escapeHtml(String text) {
+		if (text == null) {
+			return "";
+		}
+		return text.replace("&", "&amp;")
+				.replace("<", "&lt;")
+				.replace(">", "&gt;")
+				.replace("\"", "&quot;")
+				.replace("'", "&#39;");
 	}
 
 }

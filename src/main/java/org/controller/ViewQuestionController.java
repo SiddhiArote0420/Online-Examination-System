@@ -75,9 +75,9 @@ public class ViewQuestionController extends HttpServlet {
         for (QuestionModel q : list) {
             out.println("<tr>");
             out.println("  <td class='fw-bold text-secondary'>#" + q.getQuestionId() + "</td>");
-            out.println("  <td><span class='badge bg-light text-dark border'>" + q.getExamName() + "</span></td>");
-            out.println("  <td class='fw-medium'>" + q.getQuestionText() + "</td>");
-            out.println("  <td><span class='ans-badge'><i class='bi bi-check2 me-1'></i>" + q.getCorrectAnswer() + "</span></td>");
+            out.println("  <td><span class='badge bg-light text-dark border'>" + escapeHtml(q.getExamName()) + "</span></td>");
+            out.println("  <td class='fw-medium'>" + escapeHtml(q.getQuestionText()) + "</td>");
+            out.println("  <td><span class='ans-badge'><i class='bi bi-check2 me-1'></i>" + escapeHtml(q.getCorrectAnswer()) + "</span></td>");
             out.println("  <td class='text-end text-nowrap'>");
             out.println("    <a href='updateQuestion?id=" + q.getQuestionId() + "' class='btn btn-outline-primary btn-sm me-1'><i class='bi bi-pencil-square'></i> Update</a>");
             out.println("    <a href='deleteQuestion?id=" + q.getQuestionId() + "' class='btn btn-outline-danger btn-sm' onclick='return confirm(\"Delete this question?\")'><i class='bi bi-trash'></i> Delete</a>");
@@ -129,5 +129,16 @@ public class ViewQuestionController extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         doGet(request, response);
+    }
+
+    private String escapeHtml(String text) {
+        if (text == null) {
+            return "";
+        }
+        return text.replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace("\"", "&quot;")
+                .replace("'", "&#39;");
     }
 }

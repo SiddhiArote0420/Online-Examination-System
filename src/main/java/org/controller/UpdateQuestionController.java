@@ -59,17 +59,17 @@ public class UpdateQuestionController extends HttpServlet {
         out.println("<input type='number' class='form-control' name='examId' value='" + q.getExamId() + "' required></div>");
 
         out.println("<div class='mb-3'><label class='form-label fw-semibold small'>Question</label>");
-        out.println("<textarea class='form-control' rows='2' name='questionText' required>" + q.getQuestionText() + "</textarea></div>");
+        out.println("<textarea class='form-control' rows='2' name='questionText' required>" + escapeHtml(q.getQuestionText()) + "</textarea></div>");
 
         out.println("<div class='row g-3 mb-3'>");
-        out.println("  <div class='col-sm-6'><label class='form-label fw-semibold small'>Option 1</label><input class='form-control' name='option1' value='" + q.getOption1() + "' required></div>");
-        out.println("  <div class='col-sm-6'><label class='form-label fw-semibold small'>Option 2</label><input class='form-control' name='option2' value='" + q.getOption2() + "' required></div>");
-        out.println("  <div class='col-sm-6'><label class='form-label fw-semibold small'>Option 3</label><input class='form-control' name='option3' value='" + q.getOption3() + "' required></div>");
-        out.println("  <div class='col-sm-6'><label class='form-label fw-semibold small'>Option 4</label><input class='form-control' name='option4' value='" + q.getOption4() + "' required></div>");
+        out.println("  <div class='col-sm-6'><label class='form-label fw-semibold small'>Option 1</label><input class='form-control' name='option1' value='" + escapeHtml(q.getOption1()) + "' required></div>");
+        out.println("  <div class='col-sm-6'><label class='form-label fw-semibold small'>Option 2</label><input class='form-control' name='option2' value='" + escapeHtml(q.getOption2()) + "' required></div>");
+        out.println("  <div class='col-sm-6'><label class='form-label fw-semibold small'>Option 3</label><input class='form-control' name='option3' value='" + escapeHtml(q.getOption3()) + "' required></div>");
+        out.println("  <div class='col-sm-6'><label class='form-label fw-semibold small'>Option 4</label><input class='form-control' name='option4' value='" + escapeHtml(q.getOption4()) + "' required></div>");
         out.println("</div>");
 
         out.println("<div class='mb-4'><label class='form-label fw-semibold small text-primary'>Correct Answer</label>");
-        out.println("<input class='form-control' name='correctAnswer' value='" + q.getCorrectAnswer() + "' required></div>");
+        out.println("<input class='form-control' name='correctAnswer' value='" + escapeHtml(q.getCorrectAnswer()) + "' required></div>");
 
         out.println("<button class='btn-upd'><i class='bi bi-check2-circle me-1'></i> Update Question</button>");
         out.println("</form>");
@@ -83,6 +83,17 @@ public class UpdateQuestionController extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		doGet(request, response);
+	}
+
+	private String escapeHtml(String text) {
+		if (text == null) {
+			return "";
+		}
+		return text.replace("&", "&amp;")
+				.replace("<", "&lt;")
+				.replace(">", "&gt;")
+				.replace("\"", "&quot;")
+				.replace("'", "&#39;");
 	}
 
 }
